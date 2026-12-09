@@ -64,6 +64,7 @@ def enter_customer_details(driver):
     driver.find_element(By.ID, "postal-code").send_keys("75000")
 
 
+
 # TC05: Checkout with a missing required field
 
 def test_TC05_checkout_missing_field(driver):
@@ -74,15 +75,18 @@ def test_TC05_checkout_missing_field(driver):
 
     start_checkout(driver)
 
-    driver.find_element(By.ID, "first-name").send_keys("Manal")
+    wait = WebDriverWait(driver, 15)
 
+    driver.find_element(By.ID, "first-name").send_keys("Manal")
     driver.find_element(By.ID, "last-name").send_keys("Lodhi")
 
-    # Postal code intentionally omitted
+    # Leave postal code empty intentionally
 
-    driver.find_element(By.ID, "continue").click()
+    continue_button = wait.until(
+        EC.element_to_be_clickable((By.ID, "continue"))
+    )
 
-    wait = WebDriverWait(driver, 15)
+    continue_button.click()
 
     error = wait.until(
         EC.visibility_of_element_located(
@@ -90,11 +94,13 @@ def test_TC05_checkout_missing_field(driver):
         )
     )
 
-    assert "Postal Code" in error.text
+    assert "Postal Code is required" in error.text
 
     assert driver.find_element(
         By.ID, "first-name"
     ).is_displayed()
+
+
 
 
 # TC06: Complete checkout successfully
