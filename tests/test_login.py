@@ -38,7 +38,7 @@ def test_TC01_valid_login(driver):
         )
     )
 
-    assert inventory.is_displayed() == False
+    assert inventory.is_displayed()
 
 
 # TC02: Login with invalid password
